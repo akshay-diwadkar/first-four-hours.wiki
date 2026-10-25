@@ -1,0 +1,58 @@
+<!-- Generated from docs/skills/reason.md by tools/wiki/publish_wiki.py. Edit that file in the repository; changes made on the wiki are overwritten. -->
+# Reason
+
+Reason is a short, bounded check of a judgment: before an agent commits to an approach, after a failure or a change of direction, and before it presents a result. It can also restore a stuck decision or ask you the one question only you can answer. It belongs to the Sensemaking domain.
+
+## When to use it
+
+- You want a proposal or claim challenged before you rely on it.
+- A decision is stuck because the goal, evidence, cause, or options are unresolved.
+
+Several skills also consult it on their own at their judgment points; [How skills hand work to each other](https://github.com/akshay-diwadkar/first-four-hours/wiki/How-skills-hand-work-to-each-other) names them.
+
+## When to use something else
+
+- Mechanical work with nothing left to judge, such as a rote edit or applying a decision-complete plan, skips Reason. [Construct](https://github.com/akshay-diwadkar/first-four-hours/wiki/Construct) does not consult it.
+- To explore and compare options in depth, use [Ideate](https://github.com/akshay-diwadkar/first-four-hours/wiki/Ideate).
+
+## How to start it
+
+Start it yourself with `/reason`, or the agent may start it when your request matches. For example (illustrative):
+
+```text
+/reason : Challenge the claim that this API migration is backwards compatible.
+```
+
+## What happens
+
+Reason picks the smallest branch that fits the concern:
+
+- `decide` restores readiness when no defensible next move exists;
+- `challenge` attacks one load-bearing claim in a concrete proposal or result, preferring an observation whose expected result it states first, such as a file read, a search, or a run it names for the agent, over rereading the agent's own reasoning, and saying so when its result rests on no observation;
+- `ask` puts one smallest action-changing question to you when progress depends on a fact or choice only you can supply.
+
+The agent that consulted it weighs the result, fixes supported gaps, and chooses any replacement itself.
+
+## What you get
+
+No file. Each consultation ends with a one- or two-line result naming what it examined and one disposition: material objection, missing evidence, needed user input, or no material concern. When you start Reason yourself, it returns its branch result to you. No result is approval or proof of correctness.
+
+## When it stops
+
+A consultation is one pass. Reason does not call itself again or start other skills.
+
+## Why it's built this way
+
+**The failure it prevents.** A weaker agent does not notice its own blind spots. It commits to an approach that rests on an unchecked assumption, drifts into a side quest, or presents a result without questioning it. Reason helps it reason more like a stronger model from the facts, constraints, and goals it already has, at the moments that matter: before committing to an approach, after a failure or a change of direction, and before presenting a result.
+
+**What it refuses, and why.** It never takes over. It explains what needs reconsidering and why; the agent that consulted it owns the replacement and the work. It writes no file, starts no other skill, and never calls itself again, so a consultation cannot grow into a chain. Skills that rely on it consult it at those moments instead of only considering whether to, because an agent that cannot see its blind spot cannot judge whether it needs the check.
+
+**Floor and ceiling.** A weaker agent gets a bounded check at fixed checkpoints. A stronger agent keeps each consultation in proportion to the stakes, and "no material concern" is a valid result. Simple tasks stay light, and mechanical work with nothing left to judge skips Reason entirely.
+
+## Related skills
+
+Reason is an internal checkpoint of the skills that consult it, not a stage you must run between them. See [How skills hand work to each other](https://github.com/akshay-diwadkar/first-four-hours/wiki/How-skills-hand-work-to-each-other).
+
+## Source
+
+[Reason's contract](https://github.com/akshay-diwadkar/first-four-hours/blob/main/skills/sensemaking/reason/SKILL.md)

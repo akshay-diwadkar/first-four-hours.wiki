@@ -1,0 +1,51 @@
+<!-- Generated from docs/skills/architect.md by tools/wiki/publish_wiki.py. Edit that file in the repository; changes made on the wiki are overwritten. -->
+# Architect
+
+Architect decides a structural question about a codebase before anyone plans the change: where a boundary sits, which way dependencies point, who owns a piece of state, whether an abstraction or consolidation is worth it, and how modules, classes, or subsystems should be organized. It belongs to the Workbench domain.
+
+## When to use it
+
+- The right structure is the open question, and a plan would otherwise have to guess it.
+- You suspect the design needs work but have no specific target. Architect can first look for bounded opportunities, and it may conclude that no design change is needed.
+
+## When to use something else
+
+- To plan file-level edits, tests, and verification for a settled structure, use [Blueprint](https://github.com/akshay-diwadkar/first-four-hours/wiki/Blueprint). Architect stops at architecture and never prescribes file-level edits, migration order, or tests.
+- To find the cause of a defect, use [Diagnose](https://github.com/akshay-diwadkar/first-four-hours/wiki/Diagnose).
+- To compare options for a goal that is not mainly structural, use [Ideate](https://github.com/akshay-diwadkar/first-four-hours/wiki/Ideate).
+
+## How to start it
+
+Start it yourself with `/architect`, or the agent may start it when your request matches. For example (illustrative):
+
+```text
+/architect : Decide whether the billing and invoicing modules should share one persistence layer.
+```
+
+## What happens
+
+Architect grounds the question in the repository. Before choosing a structure, it looks for every existing mechanism that already does the job and makes it the owner, merges it, or records why it stays separate, instead of quietly adding a parallel one. It applies design principles where they help, and prefers the simplest structure that meets the goal. It consults [Reason](https://github.com/akshay-diwadkar/first-four-hours/wiki/Reason) at its judgment points. It edits no implementation files.
+
+## What you get
+
+A sealed `architecture.md` in the ignored folder `.first-four-hours/architectures/<slug>/`. It records the structural pressure or a no-change outcome, the owner and boundary, constraints, the selected architecture, its consequences, the evidence, and the unknowns that affect trust.
+
+## When it stops
+
+Architect can end with a blocker instead of a design when evidence or a policy only you can set is missing. If sealing fails, it repairs the draft and seals again; if the evidence changed, it refreshes and seals against the new state.
+
+## Why it's built this way
+
+**The failure it prevents.** When nobody has decided where a responsibility lives, each agent decides on its own, and the codebase grows a second cache, a third retry helper, or a parallel pipeline. Each one looks reasonable in its own diff. Architect makes the structural decision once, with experienced engineering judgment, so the plans that follow build on it instead of guessing.
+
+**What it refuses, and why.** It never prescribes file-level edits, migration order, or tests. Those belong to Blueprint, and a decision that also plans the change cannot be challenged as a plan. It does not add patterns for their own sake: the simplest structure that meets the goal wins, and "no design change" is a complete answer.
+
+**Floor and ceiling.** A weaker agent has to fill a fixed decision shape: the owner and boundary, the constraints, the consequences, and the evidence for each. That stops it from reaching for a fashionable pattern without saying who owns what. A stronger agent stays free to choose the design concepts that fit, including SOLID where they help, at the level of a class, a module, or the whole system.
+
+## Related skills
+
+Blueprint plans around the direction in `architecture.md`; starting Blueprint is your choice. See [How skills hand work to each other](https://github.com/akshay-diwadkar/first-four-hours/wiki/How-skills-hand-work-to-each-other).
+
+## Source
+
+[Architect's contract](https://github.com/akshay-diwadkar/first-four-hours/blob/main/skills/workbench/architect/SKILL.md)

@@ -1,0 +1,59 @@
+<!-- Generated from docs/skills/assess.md by tools/wiki/publish_wiki.py. Edit that file in the repository; changes made on the wiki are overwritten. -->
+# Assess
+
+Assess reviews one exact proposed change, such as a branch or pull request, against what it was supposed to do. It checks correctness, code quality, and maintainability, and checks security where the change touches trust or permission boundaries, inputs, sensitive data, or risky operations. It belongs to the Workbench domain.
+
+## When to use it
+
+- A change is finished and you need to know whether it does what its issue, specification, or Blueprint asked, without breaking existing behavior.
+- You want a re-review after rework, or an acceptance-criteria check before merge.
+
+## When to use something else
+
+- To fix what Assess finds, plan the fix with [Blueprint](https://github.com/akshay-diwadkar/first-four-hours/wiki/Blueprint) and apply it with [Construct](https://github.com/akshay-diwadkar/first-four-hours/wiki/Construct). Assess never edits code.
+- To investigate a broader defect or risk whose cause is unknown, use [Diagnose](https://github.com/akshay-diwadkar/first-four-hours/wiki/Diagnose).
+- To write the pull request description, use [PR](https://github.com/akshay-diwadkar/first-four-hours/wiki/PR).
+
+## How to start it
+
+Start it yourself with `/assess`, or the agent may start it when your request matches. For example (illustrative):
+
+```text
+/assess : Assess this branch against issue #42 and the current main branch before merge.
+```
+
+## What happens
+
+Assess fixes the exact target, base, and head, reads the authoritative requirements, and works out what the change must do before it reads pull request prose or earlier reviews. Those can suggest concerns but never clear one. It reports every independently material defect it finds, not only the first. A gap you accepted, as recorded in the plan's frozen request or other authoritative requirements, is not a finding while the change stays within it; a gap the plan accepted without your recorded decision can still be one. If the same agent wrote or planned the change, Assess first asks for a fresh-context review, and it discloses any part that only a self-review examined. It consults [Reason](https://github.com/akshay-diwadkar/first-four-hours/wiki/Reason) at its judgment points.
+
+## What you get
+
+A sealed `assessment.md` in the ignored folder `.first-four-hours/assessments/<slug>/`, with one result:
+
+- `clear`: no material defect was found after sufficient examination;
+- `findings`: evidenced material defects, each with its location, consequence, and severity;
+- `blocked`: missing or contradictory authority or evidence prevents a trustworthy result.
+
+No result is approval, certification, or permission to merge.
+
+## When it stops
+
+Assess returns `blocked` when it cannot establish the authority or evidence it needs, for example when it cannot confirm that an external source is current.
+
+When an evidence-backed risk beyond the change could alter the merge decision, Assess stops before sealing and asks you to run `/diagnose` on that risk. You then run Assess again with the resulting `diagnosis.md`; if that diagnosis is missing or contradictory, Assess returns `blocked`.
+
+## Why it's built this way
+
+**The failure it prevents.** Reviews that skim the diff, or trust green checks and the pull request's own description, let through changes that do not do what was asked or that quietly break a caller. Assess judges the change against what it was supposed to do (the request, the requirements, the repository's rules, and the behavior on the base branch) with a senior engineer's judgment, and it keeps going after the first defect.
+
+**What it refuses, and why.** It never fixes what it finds, approves, merges, or changes anything on GitHub. A reviewer that repairs code is no longer reviewing it, and a fix made straight from a review comment reopens decisions the planner owned. Pull request prose, earlier reviews, and passing tests can raise a concern but never clear one. When the same agent wrote the change, Assess asks for a fresh-context review, or says plainly which parts only a self-review examined.
+
+**Floor and ceiling.** A weaker agent must work out what the change has to do before it reads anyone's claims about it, check every candidate finding against evidence, and disclose what it did not examine. A stronger agent decides how deep to go, judges severity from consequence, and looks at security only where the change touches it. `clear` after a sufficient look is a valid result. The scripts check identity, freshness, and evidence; they never grade the review.
+
+## Related skills
+
+Findings usually lead to a new Blueprint and a fresh Construct run. See [How skills hand work to each other](https://github.com/akshay-diwadkar/first-four-hours/wiki/How-skills-hand-work-to-each-other).
+
+## Source
+
+[Assess's contract](https://github.com/akshay-diwadkar/first-four-hours/blob/main/skills/workbench/assess/SKILL.md)
