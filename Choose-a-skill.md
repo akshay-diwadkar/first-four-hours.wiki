@@ -8,7 +8,7 @@ Start from the problem in front of you, not from how the suite is organized. Pic
 | You are dealing with | Start with |
 | :--- | :--- |
 | Something is wrong and you do not know why | [Diagnose](https://github.com/akshay-diwadkar/first-four-hours/wiki/Diagnose) |
-| A change that should be planned before anyone edits code | [Blueprint](https://github.com/akshay-diwadkar/first-four-hours/wiki/Blueprint) |
+| A change another session, agent, or cheaper model will carry out, whose mistakes would show up late, or whose decisions must outlast the session | [Blueprint](https://github.com/akshay-diwadkar/first-four-hours/wiki/Blueprint) |
 | A sealed Blueprint plan that is ready to carry out | [Construct](https://github.com/akshay-diwadkar/first-four-hours/wiki/Construct) |
 | A structural question, such as a boundary, dependency direction, or module structure | [Architect](https://github.com/akshay-diwadkar/first-four-hours/wiki/Architect) |
 | A finished change you need to trust before merging | [Assess](https://github.com/akshay-diwadkar/first-four-hours/wiki/Assess) |

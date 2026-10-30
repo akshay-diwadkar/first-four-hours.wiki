@@ -5,15 +5,18 @@ An agent that starts editing before the decisions are made settles them halfway 
 
 ## Use this when
 
-- The change touches several files, or it has to be right the first time.
 - Another agent, a later session, or a cheaper model will implement it.
+- A mistake would show up late or silently, or the decisions need to outlast this conversation.
 - You know the outcome you want.
+
+Size and stakes alone do not decide it. [Blueprint](https://github.com/akshay-diwadkar/first-four-hours/wiki/Blueprint) explains when your agent's plan mode is enough and what Blueprint gives you instead.
 
 ## Use something else when
 
 - The cause of a problem is unknown: [Fix the bug without patching the symptom](https://github.com/akshay-diwadkar/first-four-hours/wiki/Fix-the-bug-without-patching-the-symptom).
 - The right structure is the open question: [Settle the structure before agents add parallel machinery](https://github.com/akshay-diwadkar/first-four-hours/wiki/Settle-the-structure-before-agents-add-parallel-machinery).
 - The change is finished and needs review: [Trust a change before you merge it](https://github.com/akshay-diwadkar/first-four-hours/wiki/Trust-a-change-before-you-merge-it).
+- The same agent will make the change while you watch, the path is obvious, and mistakes show up within minutes: your agent's plan mode is enough ([Blueprint](https://github.com/akshay-diwadkar/first-four-hours/wiki/Blueprint)).
 - The edit is small and clear: it needs no plan.
 
 ## Steps
